@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: luisrivas-api-service
+  namespace: luisrivas-api-ns
+  labels:
+    app: luisrivas-api
+spec:
+  selector:
+    app: luisrivas-api
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+      nodePort: 30080
